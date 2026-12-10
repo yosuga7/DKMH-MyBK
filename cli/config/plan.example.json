@@ -1,0 +1,155 @@
+{
+  "selected_plan_index": 0,
+  "courses": [
+    {
+      "course_code": "CO2003",
+      "name": "Cấu trúc dữ liệu và giải thuật",
+      "mon_hoc_id": "",
+      "enabled": true,
+      "options": [
+        {
+          "group_code": "L01",
+          "priority": 1,
+          "nlmh_id": "",
+          "extra_nlmh_ids": [],
+          "note": "Ưu tiên 1 (Sáng T2 + Chiều T5)",
+          "sessions": [
+            {
+              "day": 2,
+              "start_period": 2,
+              "end_period": 4,
+              "weeks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "room": "H6-201",
+              "kind": "LT"
+            },
+            {
+              "day": 5,
+              "start_period": 7,
+              "end_period": 8,
+              "weeks": [2, 4, 6, 8, 10, 12, 14],
+              "room": "H6-302",
+              "kind": "BT"
+            }
+          ]
+        },
+        {
+          "group_code": "L02",
+          "priority": 2,
+          "nlmh_id": "",
+          "extra_nlmh_ids": [],
+          "note": "Dự phòng (Chiều T3)",
+          "sessions": [
+            {
+              "day": 3,
+              "start_period": 7,
+              "end_period": 9,
+              "weeks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "room": "H1-101",
+              "kind": "LT"
+            },
+            {
+              "day": 6,
+              "start_period": 2,
+              "end_period": 3,
+              "weeks": [2, 4, 6, 8, 10, 12, 14],
+              "room": "H1-102",
+              "kind": "BT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_code": "CO2011",
+      "name": "Mô hình hóa toán học",
+      "mon_hoc_id": "",
+      "enabled": true,
+      "options": [
+        {
+          "group_code": "L01",
+          "priority": 1,
+          "nlmh_id": "",
+          "extra_nlmh_ids": [],
+          "note": "Trùng lịch nếu CO2003 học L02",
+          "sessions": [
+            {
+              "day": 3,
+              "start_period": 7,
+              "end_period": 9,
+              "weeks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "room": "H2-204",
+              "kind": "LT"
+            }
+          ]
+        },
+        {
+          "group_code": "L03",
+          "priority": 2,
+          "nlmh_id": "",
+          "extra_nlmh_ids": [],
+          "note": "Dự phòng sáng T4",
+          "sessions": [
+            {
+              "day": 4,
+              "start_period": 2,
+              "end_period": 4,
+              "weeks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "room": "H2-205",
+              "kind": "LT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_code": "MT2013",
+      "name": "Xác suất và Thống kê",
+      "mon_hoc_id": "",
+      "enabled": true,
+      "options": [
+        {
+          "group_code": "L04",
+          "priority": 1,
+          "nlmh_id": "",
+          "extra_nlmh_ids": [],
+          "note": "Sáng T6 + Tuần lẻ T5",
+          "sessions": [
+            {
+              "day": 6,
+              "start_period": 7,
+              "end_period": 9,
+              "weeks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "room": "B4-301",
+              "kind": "LT"
+            },
+            {
+              "day": 5,
+              "start_period": 7,
+              "end_period": 8,
+              "weeks": [1, 3, 5, 7, 9, 11, 13, 15],
+              "room": "B4-302",
+              "kind": "BT"
+            }
+          ]
+        },
+        {
+          "group_code": "L05",
+          "priority": 2,
+          "nlmh_id": "",
+          "extra_nlmh_ids": [],
+          "note": "Chiều T4",
+          "sessions": [
+            {
+              "day": 4,
+              "start_period": 7,
+              "end_period": 9,
+              "weeks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+              "room": "B4-305",
+              "kind": "LT"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Trợ lý ĐKMH MyBK",
+  "short_name": "MyBK ĐKMH",
+  "version": "1.0.0",
+  "description": "Soạn thời khóa biểu sẵn, tự lọc trùng lịch và tự động canh slot đăng ký môn học MyBK (HCMUT).",
+  "permissions": [
+    "storage",
+    "cookies",
+    "notifications",
+    "tabs",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://mybk.hcmut.edu.vn/*"
+  ],
+  "optional_host_permissions": [
+    "https://api.telegram.org/*",
+    "https://www.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Trợ lý ĐKMH MyBK",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mybk.hcmut.edu.vn/dkmh/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

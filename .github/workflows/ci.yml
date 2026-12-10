@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build Chrome and Firefox extensions
+        run: python3 extension/build.py
+
+      - name: Run extension unit tests
+        run: node --test extension/tests/extension.test.mjs
+
+      - name: Syntax-check built extension modules
+        run: |
+          node --check extension/dist/firefox/app.js
+          for f in extension/dist/firefox/lib/*.js; do
+            node --check "$f"
+          done
+
+      - name: Install Python CLI dependencies
+        run: pip install -r cli/requirements.txt
+
+      - name: Run Python CLI unit tests
+        run: python3 -m unittest discover -s cli/tests -v
+
+      - name: Upload built extension packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: mybk-dkmh-extension-packages
+          path: |
+            extension/dist/mybk-dkmh-chrome.zip
+            extension/dist/mybk-dkmh-firefox.xpi

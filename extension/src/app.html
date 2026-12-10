@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trợ lý ĐKMH MyBK — Soạn lịch &amp; Canh slot</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">⚡ Trợ lý ĐKMH MyBK</div>
+      <div class="brand-sub">Tự dùng phiên đăng nhập trình duyệt • Soạn lịch thông minh • Treo máy canh slot</div>
+    </div>
+    <div class="session-controls">
+      <span id="sessionBadge" class="badge checking">Đang kiểm tra phiên...</span>
+      <button id="btnCheckSession" type="button" class="btn">Kiểm tra lại</button>
+      <button id="btnOpenMyBK" type="button" class="btn primary">Mở MyBK đăng nhập</button>
+    </div>
+  </header>
+
+  <div id="permBanner" class="banner warn hidden">
+    <span>Firefox cần cấp quyền kết nối tới <b>mybk.hcmut.edu.vn</b> để dùng phiên đăng nhập của bạn.</span>
+    <button id="btnGrantPerm" type="button" class="btn primary">Cấp quyền kết nối MyBK</button>
+  </div>
+
+  <section class="period-bar">
+    <div class="period-left">
+      <button id="btnLoadPeriods" type="button" class="btn primary">
+        1. Tải Học kỳ &amp; Đợt ĐK từ MyBK
+      </button>
+      <label class="inline-field">
+        <span>Học kỳ:</span>
+        <select id="hocKySelect">
+          <option value="">-- Bấm nút bên cạnh để tải --</option>
+        </select>
+      </label>
+      <label class="inline-field">
+        <span>Đợt ĐK:</span>
+        <select id="dotDkSelect">
+          <option value="">-- Chọn học kỳ trước --</option>
+        </select>
+      </label>
+      <button id="btnLoadRegistered" type="button" class="btn success">
+        📥 Tải lớp đã ĐK vào lịch
+      </button>
+    </div>
+    <div id="activeDotInfo" class="muted-note">Chưa chọn đợt ĐK</div>
+  </section>
+
+  <nav class="tabs">
+    <button id="tabBtnPlan" type="button" class="tab-btn active" data-tab="plan">
+      📅 1. Soạn lịch sẵn
+    </button>
+    <button id="tabBtnWatch" type="button" class="tab-btn" data-tab="watch">
+      ⚡ 2. Treo máy canh slot
+    </button>
+  </nav>
+
+  <!-- TAB 1: SCHEDULE PLANNER -->
+  <main id="tabPlan" class="tab-panel active">
+    <div class="planner-grid">
+      <section class="card left-col">
+        <div class="card-head">
+          <h2>Tìm &amp; thêm môn từ MyBK</h2>
+          <span id="searchStatus" class="muted-note"></span>
+        </div>
+        <div class="search-bar">
+          <input id="searchCourseCode" type="text" placeholder="Nhập mã môn (VD: CO2003)">
+          <button id="btnSearchCourse" type="button" class="btn primary">Tìm trên MyBK</button>
+        </div>
+        <div id="searchResultsBox" class="search-results hidden"></div>
+
+        <hr class="sep">
+
+        <div class="card-head">
+          <h2>Danh sách môn &amp; nhóm dự phòng</h2>
+          <div class="btn-group">
+            <button id="btnAddCourse" type="button" class="btn sm">+ Thêm môn</button>
+            <button id="btnSyncIds" type="button" class="btn sm" title="Tự tìm monHocId và NLMHId từ MyBK">Đồng bộ ID</button>
+            <button id="btnExportJson" type="button" class="btn sm">Xuất JSON</button>
+            <button id="btnImportJson" type="button" class="btn sm">Nhập JSON</button>
+            <button id="btnResetSample" type="button" class="btn sm">Mẫu HK</button>
+            <input id="fileImportInput" type="file" accept="application/json,.json" class="hidden">
+          </div>
+        </div>
+        <div id="coursesContainer"></div>
+      </section>
+
+      <section class="card right-col">
+        <div class="autoplan-bar">
+          <div class="filter-row">
+            <label class="chk"><input id="optAvoidP1" type="checkbox"> Tránh tiết 1</label>
+            <label class="chk"><input id="optAvoidSat" type="checkbox"> Tránh Thứ 7</label>
+            <label class="chk"><input id="optFewestDays" type="checkbox"> Ưu tiên ít ngày học</label>
+            <button id="btnGeneratePlans" type="button" class="btn primary">Tự động xếp lịch</button>
+          </div>
+          <div class="plan-pick-row">
+            <select id="planSelect">
+              <option value="-1">Xem trước nhóm ưu tiên 1 (hiện tại)</option>
+            </select>
+            <button id="btnApplyPlan" type="button" class="btn success">Chốt phương án này làm NV1</button>
+            <button id="btnOpenGcalModal" type="button" class="btn primary">📅 Đồng bộ Google Calendar</button>
+          </div>
+          <div id="planMeta" class="muted-note"></div>
+        </div>
+
+        <div id="timetableWrap" class="timetable-wrap"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- TAB 2: SLOT WATCHER -->
+  <main id="tabWatch" class="tab-panel">
+    <div class="watch-layout">
+      <section class="card">
+        <div class="card-head">
+          <h2>Điều khiển treo máy canh slot</h2>
+          <span id="watchStateBadge" class="badge idle">Đang dừng</span>
+        </div>
+
+        <div class="watch-controls">
+          <label class="inline-field">
+            <span>Tốc độ quét:</span>
+            <select id="speedPreset">
+              <option value="safe">An toàn (4–8 giây/lần — Khuyên dùng)</option>
+              <option value="fast">Nhanh vừa (3–5 giây/lần)</option>
+              <option value="slow">Nhẹ nhàng (10–15 giây/lần)</option>
+            </select>
+          </label>
+          <label class="chk"><input id="chkAutoConfirm" type="checkbox" checked> Tự xác nhận kết quả sau khi ĐK</label>
+          <label class="chk"><input id="chkSoundNotify" type="checkbox" checked> Âm thanh &amp; thông báo</label>
+          <label class="chk"><input id="chkDryRun" type="checkbox"> Chạy thử (Dry-run, không ĐK thật)</label>
+          <label class="chk chk-warn" title="Khi bắt đầu canh slot, tự động hủy các môn đã ĐK trên MyBK nhưng không nằm trong danh sách nguyện vọng đang bật">
+            <input id="chkAutoDropUnlisted" type="checkbox">
+            Tự động hủy môn đã ĐK ngoài danh sách nguyện vọng
+          </label>
+        </div>
+
+        <details class="telegram-box">
+          <summary>Cài đặt thông báo Telegram (tùy chọn)</summary>
+          <div class="tg-fields">
+            <input id="tgBotToken" type="text" placeholder="Bot Token (VD: 123456:ABC...)">
+            <input id="tgChatId" type="text" placeholder="Chat ID (VD: 987654321)">
+            <button id="btnTestTelegram" type="button" class="btn sm">Cấp quyền &amp; Test Telegram</button>
+          </div>
+        </details>
+
+        <div class="watch-cta-row">
+          <button id="btnStartWatch" type="button" class="btn success big">▶ Bắt đầu canh slot</button>
+          <button id="btnStopWatch" type="button" class="btn danger big" disabled>⏹ Dừng lại</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Trạng thái từng môn</h2>
+          <span class="muted-note">Tự bỏ qua môn đã ĐK, tự né lớp trùng giờ và (nếu bật) tự hủy môn ngoài nguyện vọng</span>
+        </div>
+        <div class="table-scroll">
+          <table class="status-table">
+            <thead>
+              <tr>
+                <th>Mã môn</th>
+                <th>Tên môn</th>
+                <th>Nhóm ưu tiên &amp; Sĩ số live</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="watchStatusBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Nhật ký hoạt động</h2>
+          <button id="btnClearLog" type="button" class="btn sm">Xóa log</button>
+        </div>
+        <div id="watchLog" class="watch-log"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- GOOGLE CALENDAR SYNC MODAL -->
+  <div id="gcalModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="card-head">
+        <h2>📅 Đồng bộ lịch sang Google Calendar</h2>
+        <button id="btnCloseGcalModal" type="button" class="btn sm">×</button>
+      </div>
+
+      <div class="gcal-auth-bar">
+        <span id="gcalAccountText" class="muted-note">Chưa đăng nhập tài khoản Google</span>
+        <div class="btn-group">
+          <button id="btnGoogleSignIn" type="button" class="btn sm primary">🔑 Đăng nhập Google</button>
+          <button id="btnGoogleSignOut" type="button" class="btn sm danger hidden">Đăng xuất</button>
+        </div>
+      </div>
+
+      <div class="modal-form">
+        <div class="row" style="gap: 10px;">
+          <label class="modal-field grow">
+            <span>Ngày Thứ 2 của Tuần 1 học kỳ:</span>
+            <input id="gcalWeek1Date" type="date">
+          </label>
+          <label class="modal-field grow">
+            <span>Tên lịch trên Google Calendar (VD: SV262):</span>
+            <input id="gcalCalendarName" type="text" placeholder="SV262">
+          </label>
+        </div>
+        <label class="chk">
+          <input id="chkGcalReplaceCalendar" type="checkbox" checked>
+          Làm mới lịch cũ &amp; xóa sự kiện MyBK trùng trên lịch chính
+        </label>
+      </div>
+
+      <div class="gcal-color-section">
+        <div class="card-head" style="margin-bottom: 6px;">
+          <strong>🎨 Màu sắc từng môn (áp dụng cho cả TKB &amp; Google Calendar)</strong>
+          <button id="btnAutoColors" type="button" class="btn sm">🎲 Tự chia màu khác nhau</button>
+        </div>
+        <div id="gcalColorList" class="gcal-color-list"></div>
+      </div>
+
+      <div id="gcalPreviewSummary" class="gcal-preview"></div>
+
+      <div class="watch-cta-row" style="margin-bottom: 12px;">
+        <button id="btnGcalDirectSync" type="button" class="btn primary big">
+          ⚡ Tự động import vào Google Calendar
+        </button>
+        <button id="btnGcalCleanPrimary" type="button" class="btn danger">
+          🧹 Xóa lịch MyBK trùng trên lịch chính
+        </button>
+        <button id="btnGcalDownloadIcs" type="button" class="btn">
+          📥 Tải file .ics (dự phòng)
+        </button>
+      </div>
+
+      <details id="gcalOauthSetup" class="telegram-box">
+        <summary>Cấu hình Google OAuth Client ID (chỉ cần nhập 1 lần để tự động đăng nhập)</summary>
+        <div class="modal-form" style="margin-top: 10px;">
+          <label class="modal-field">
+            <span>Google OAuth Client ID:</span>
+            <input id="gcalClientId" type="text" placeholder="123456-abc.apps.googleusercontent.com">
+          </label>
+          <label class="modal-field">
+            <span>Redirect URI (dán vào Authorized redirect URIs trên Google Cloud Console):</span>
+            <div class="inline-copy-row">
+              <input id="gcalRedirectUri" type="text" readonly>
+              <button id="btnCopyRedirectUri" type="button" class="btn sm">Copy</button>
+            </div>
+          </label>
+          <div class="muted-note">
+            Cách lấy 1 lần: vào Google Cloud Console -> bật <b>Google Calendar API</b> -> tạo <b>OAuth client ID (Web application)</b> -> thêm Redirect URI ở trên vào mục Authorized redirect URIs.
+          </div>
+        </div>
+      </details>
+
+      <div id="gcalStatus" class="muted-note"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

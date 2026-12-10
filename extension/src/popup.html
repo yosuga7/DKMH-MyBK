@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Trợ lý ĐKMH MyBK</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="title">⚡ Trợ lý ĐKMH MyBK</div>
+      <div class="sub">Tự lấy phiên đăng nhập từ trình duyệt — không cần copy Cookie</div>
+    </div>
+
+    <div id="permBox" class="card warn hidden">
+      <div class="card-text">Firefox cần bạn cấp quyền kết nối tới <b>mybk.hcmut.edu.vn</b> để dùng phiên đăng nhập hiện tại.</div>
+      <button id="btnGrantPerm" class="btn primary full" type="button">Cấp quyền kết nối MyBK</button>
+    </div>
+
+    <div class="card">
+      <div class="status-row">
+        <span id="sessionDot" class="dot checking"></span>
+        <span id="sessionText">Đang kiểm tra phiên MyBK...</span>
+      </div>
+      <div id="planSummary" class="meta">Đang tải kế hoạch môn học...</div>
+    </div>
+
+    <button id="btnOpenDashboard" class="btn primary full big" type="button">
+      Mở Bảng điều khiển (Soạn lịch &amp; Canh slot)
+    </button>
+
+    <button id="btnOpenMyBK" class="btn secondary full" type="button">
+      Mở trang ĐKMH MyBK
+    </button>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

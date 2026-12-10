@@ -1,0 +1,11 @@
+{
+  "hoc_ky_id": "",
+  "dot_dk_id": "",
+  "dot_dk_hoc_vien_id": "",
+  "min_interval_sec": 4.0,
+  "max_interval_sec": 8.0,
+  "auto_confirm": true,
+  "telegram_bot_token": "",
+  "telegram_chat_id": "",
+  "request_timeout_sec": 15.0
+}
