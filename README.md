@@ -55,7 +55,7 @@ mybk-dkmh-tool/
 Yêu cầu máy có **Python 3** (không cần cài thêm package npm hay pip cho extension):
 
 ```bash
-git clone <url-repo-cua-ban>
+git clone https://github.com/yosuga7/DKMH-MyBK.git
 cd mybk-dkmh-tool
 python3 extension/build.py
 ```
